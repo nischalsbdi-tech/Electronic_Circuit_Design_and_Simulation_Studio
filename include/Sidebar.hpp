@@ -56,9 +56,13 @@ inline void handleValueEditing(AppState& state) {
         applyEditBuffer(state.selectedComp, state.editBuffer);
         state.isEditingValue = false;
     }
-    if (IsKeyPressed(KEY_ESCAPE)) state.isEditingValue = false;
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        state.isEditingValue = false;
+        state.editBuffer.clear();
+        return;
+    }
 
-    applyEditBuffer(state.selectedComp, state.editBuffer);
+    // Apply the new value only after Enter; Escape cancels the edit.
 }
 
 inline void drawValueEditBox(AppState& state, int yPos) {
@@ -77,7 +81,7 @@ inline void drawValueEditBox(AppState& state, int yPos) {
 // Sidebar drawing
 inline void drawSidebar(Circuit& circuit, AppState& state, int screenHeight) {
     DrawRectangle(0, 0, 240, screenHeight, Color{ 30, 34, 42, 255 });
-    DrawTextEx(g_font, "COMPONETS", { 15, 12 }, 16, 1, RAYWHITE);
+    DrawTextEx(g_font, "COMPONENTS", { 15, 12 }, 16, 1, RAYWHITE);
     DrawTextEx(g_font, "Drag from a red/blue pin to wire", { 15, 30 }, 10, 1, GRAY);
 
     int yPos = 46;

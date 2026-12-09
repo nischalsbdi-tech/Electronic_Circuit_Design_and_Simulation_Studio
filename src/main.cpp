@@ -15,10 +15,10 @@ int main() {
     SetTargetFPS(60);
 
     
-  g_font = LoadFont("LiberationSans-Regular.ttf");
-    g_fontBold = LoadFont("LiberationSans-Bold.ttf");
+    g_font = LoadFont("LiberationSans-Regular.ttf");
     if (g_font.texture.id == 0) g_font = GetFontDefault();
-    if (g_fontBold.texture.id == 0) g_fontBold = g_font;
+    // Only the regular font is included in this repository.
+    g_fontBold = g_font;
 
     Circuit circuit;
     AppState state;
