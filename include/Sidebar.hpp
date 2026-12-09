@@ -56,9 +56,13 @@ inline void handleValueEditing(AppState& state) {
         applyEditBuffer(state.selectedComp, state.editBuffer);
         state.isEditingValue = false;
     }
-    if (IsKeyPressed(KEY_ESCAPE)) state.isEditingValue = false;
+    if (IsKeyPressed(KEY_ESCAPE)) {
+        state.isEditingValue = false;
+        state.editBuffer.clear();
+        return;
+    }
 
-    applyEditBuffer(state.selectedComp, state.editBuffer);
+    // Apply the new value only after Enter; Escape cancels the edit.
 }
 
 inline void drawValueEditBox(AppState& state, int yPos) {
