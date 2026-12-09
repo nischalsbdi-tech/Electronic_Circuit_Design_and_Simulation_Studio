@@ -1,0 +1,13 @@
+# Build outputs
+/circuit_sim
+/tests/test_solver
+/build/
+/obj/
+*.o
+*.d
+
+# Editor / OS files
+.DS_Store
+*~
+*.swp
+*.swo
